@@ -359,7 +359,7 @@ function ProductPage() {
               )}
             </div>
 
-            {product.mrp && product.mrp > product.price && (
+            {product.mrp && product.mrp > product.price && product.category !== "shirts" && (
               <p className="mt-1.5 text-sm font-semibold text-green-700">
                 {formatINR(product.mrp - product.price)} below the estimated reference price
               </p>
