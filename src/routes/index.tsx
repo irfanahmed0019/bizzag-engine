@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   const { data: products } = useSuspenseQuery(productsQuery);
   const tees = products.filter(p => ["t-shirts", "oversized"].includes(p.category));
-  const featured = (tees.length ? tees : products).slice(0, 4);
+const pinned = products.filter(p => p.featured); const featured = [...pinned, ...(tees.length ? tees : products).filter(p => !p.featured)].slice(0, 4);
   const steps = [
     ["01 / ASK", "Talk on WhatsApp", "Check sizes, product details and availability before placing your order."],
     ["02 / CONFIRM", "Know the details", "Confirm your items, payment and delivery details directly on WhatsApp."],
