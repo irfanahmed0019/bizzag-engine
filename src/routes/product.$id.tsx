@@ -344,7 +344,7 @@ function ProductPage() {
                   outOfStock
                     ? "bg-destructive/10 text-destructive"
                     : product.stockStatus === "low_stock"
-                      ? "bg-gold-soft text-foreground"
+                      ? "bg-red-50 text-red-600"
                       : "bg-secondary text-primary"
                 }`}
               >
@@ -358,12 +358,6 @@ function ProductPage() {
                 <span className="text-muted-foreground line-through">{formatINR(product.mrp)}</span>
               )}
             </div>
-
-            {product.mrp && product.mrp > product.price && product.category !== "shirts" && (
-              <p className="mt-1.5 text-sm font-semibold text-green-700">
-                {formatINR(product.mrp - product.price)} below the estimated reference price
-              </p>
-            )}
 
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               {product.description || product.blurb}
